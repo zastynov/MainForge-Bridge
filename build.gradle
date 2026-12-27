@@ -1,6 +1,8 @@
 plugins {
     id 'java'
-    id 'net.minecraftforge.gradle' version '7.0.+'
+    id 'idea'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
 }
 
 group = 'dev.sh3lby'
@@ -14,9 +16,15 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
+minecraft {
+    mappings channel: 'official', version: '26.3'
+}
+
 repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
     mavenCentral()
-    maven { url = 'https://maven.minecraftforge.net/' }
 }
 
 dependencies {
