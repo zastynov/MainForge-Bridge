@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.+'
+}
+
+group = 'dev.sh3lby'
+version = '1.0.0-forge.1'
+
+base {
+    archivesName = 'MineGate-Forge-26.3'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+}
+
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.1.13')
+    implementation 'com.google.code.gson:gson:2.13.2'
+    implementation 'org.yaml:snakeyaml:2.4'
+}
+
+processResources {
+    def replaceProperties = [
+        minecraft_version: '26.3',
+        forge_version: '66.1.13',
+        mod_id: 'minegate',
+        mod_name: 'MineGate',
+        mod_version: project.version,
+        mod_authors: 'sh3lby.code',
+        mod_description: 'Telegram and Minecraft chat bridge'
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'MineGate',
+            'Specification-Vendor': 'sh3lby.code',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version
+        ])
+    }
+}

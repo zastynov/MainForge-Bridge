@@ -1,0 +1,35 @@
+telegram:
+  token: "<BOT_TOKEN>"
+  chat-id: "<CHAT_ID>"
+  poll-timeout-seconds: 20
+
+bridge:
+  enabled: true
+  read-only: false
+  cooldown-ms: 1000
+  max-message-length: 220
+  enable-color-codes: true
+
+reply:
+  enabled: true
+  max-age-seconds: 3600
+
+events:
+  join: true
+  quit: true
+  death: true
+  server: true
+
+formats:
+  minecraft-to-telegram: "⛏ {player}: {message}"
+  telegram-to-minecraft: "[TG] {name}: {message}"
+  system-message: "⚙ {message}"
+  reply-indicator: "[в ответ {player}]"
+  reply-format: "@{telegramName} {replyIndicator}: {message}"
+
+custom-commands:
+  online:
+    need-player: false
+    command: "list"
+    description: "Онлайн игроков"
+    max-output-lines: 15
